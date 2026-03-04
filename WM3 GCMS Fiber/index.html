@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GCMS Fiber Results</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    .embed-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      overflow: hidden;
+    }
+    .embed-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .overlay * {
+      pointer-events: auto;
+    }
+  
+    /* Fiber note popup */
+    .fiber-overlay{
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.55);
+      z-index: 9999;
+      padding: 18px;
+    }
+    .fiber-overlay.show{ display:flex; }
+    .fiber-modal{
+      position: relative;
+      max-width: min(1100px, 96vw);
+      max-height: 90vh;
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+    .fiber-img{
+      display:block;
+      width: 100%;
+      max-width: 1100px;
+      height: auto;
+      max-height: 90vh;
+      object-fit: contain;
+      background: transparent;
+    }
+    .fiber-close{
+      position:absolute;
+      top: -14px;
+      right: -14px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 28px;
+      line-height: 1;
+      background: rgba(0,0,0,.75);
+      color: #fff;
+      box-shadow: none;
+    }
+    .fiber-close:hover{ background: rgba(0,0,0,.9); }
+
+  </style>
+</head>
+<body>
+  <div class="embed-stage">
+    <iframe
+      class="embed-frame _vs_ictr_player"
+      id="6814ae9290fda"
+      src="https://videosuite-player.vercel.app/?hash=6814ae9290fda&apiUrl=https://videosuite.app&analyticsUrl=https://api.vidanalytics.io&appEnv=live"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      loading="eager"
+    ></iframe>
+
+    <div class="overlay" aria-hidden="true">
+      <!-- Optional overlay UI here -->
+    </div>
+  </div>
+
+  <!-- Fiber note popup -->
+  <div id="fiberOverlay" class="fiber-overlay" aria-hidden="true">
+    <div class="fiber-modal" role="dialog" aria-modal="true" aria-label="Fiber note">
+      <button class="fiber-close" id="fiberClose" aria-label="Close note">×</button>
+      <img src="assets/fiber-bogus.png" alt="Fiber note" class="fiber-img" />
+    </div>
+  </div>
+
+  <script>
+    (function(){
+  const overlay = document.getElementById('fiberOverlay');
+  const closeBtn = document.getElementById('fiberClose');
+
+  function showFiberPopup(){
+    if (!overlay) return;
+    overlay.style.display = 'flex';
+    // Ensure students can still see the iframe behind if desired
+    // (overlay blocks clicks while visible)
+  }
+
+  function hideFiberPopup(){
+    if (!overlay) return;
+    overlay.style.display = 'none';
+  }
+
+  // Close handlers
+  if (closeBtn){
+    closeBtn.addEventListener('click', (e) => { e.preventDefault(); hideFiberPopup(); });
+  }
+  if (overlay){
+    overlay.addEventListener('click', (e) => {
+      // Click outside the image closes
+      if (e.target === overlay) hideFiberPopup();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideFiberPopup();
+  });
+
+  // Show 3 seconds AFTER this page is visible (post-password redirect)
+  window.addEventListener('load', () => {
+    setTimeout(showFiberPopup, 3000);
+  });
+})();
+  </script>
+
+</body>
+</html>
